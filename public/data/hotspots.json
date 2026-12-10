@@ -1,0 +1,199 @@
+[
+  {
+    "id": "rdx-pro-fight-gloves",
+    "name": "RDX PRO FIGHT GLOVES",
+    "category": "BOXING",
+    "price": "$79.99",
+    "numericPrice": 79.99,
+    "rating": 4.9,
+    "reviews": 124,
+    "specs": "Premium Cowhide | Multi-Layer Gel Foam | Ergonomic Thumb-Lock",
+    "features": [
+      "Premium Cowhide Leather Shell",
+      "Multi-Layer Gel Impact Padding",
+      "Quick-EZ Hook & Loop Wrist Lock"
+    ],
+    "sizes": [
+      "10 oz",
+      "12 oz",
+      "14 oz",
+      "16 oz"
+    ],
+    "defaultSize": "14 oz",
+    "threePosition": [
+      -1.55,
+      1.52,
+      3.25
+    ],
+    "cameraOffset": [
+      1.35,
+      0.05,
+      0.75
+    ],
+    "waypointIndex": 1
+  },
+  {
+    "id": "rdx-stealth-headgear",
+    "name": "RDX STEALTH HEADGEAR",
+    "category": "MMA GEAR",
+    "price": "$64.99",
+    "numericPrice": 64.99,
+    "rating": 4.8,
+    "reviews": 89,
+    "specs": "Matte Finish | Gel Tech Impact Absorption | Reinforced Cheek Guard",
+    "features": [
+      "Matte Maya Hide ConvEX Leather",
+      "Gel Tech Shock Dispersion",
+      "Quick-EZ Dual Buckle Fit"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultSize": "L",
+    "threePosition": [
+      1.55,
+      1.54,
+      0.85
+    ],
+    "cameraOffset": [
+      -1.35,
+      0.05,
+      0.75
+    ],
+    "waypointIndex": 2
+  },
+  {
+    "id": "rdx-apex-training-gloves",
+    "name": "RDX APEX TRAINING GLOVES",
+    "category": "TRAINING",
+    "price": "$69.99",
+    "numericPrice": 69.99,
+    "rating": 4.9,
+    "reviews": 152,
+    "specs": "High-Density Foam | Breathable Mesh Palm | Hook-and-Loop Strap",
+    "features": [
+      "Quadro-Dome High-Density Foam",
+      "Ventilated CoolX Mesh Palm",
+      "Dual-Cross Wrist Stabilization"
+    ],
+    "sizes": [
+      "10 oz",
+      "12 oz",
+      "14 oz",
+      "16 oz"
+    ],
+    "defaultSize": "12 oz",
+    "threePosition": [
+      -1.55,
+      1.5,
+      -1.85
+    ],
+    "cameraOffset": [
+      1.35,
+      0.05,
+      0.75
+    ],
+    "waypointIndex": 3
+  },
+  {
+    "id": "rdx-kara-shin-guards",
+    "name": "RDX KARA SHIN GUARDS",
+    "category": "PROTECTION",
+    "price": "$59.99",
+    "numericPrice": 59.99,
+    "rating": 4.8,
+    "reviews": 96,
+    "specs": "Maya Hide Leather | Supremo-Shock Foam | Dual Strap Security",
+    "features": [
+      "Contoured Anatomically Curved Shell",
+      "Supremo-Shock Foam Padding",
+      "QD-1 Sweat-Wicking Inner Lining"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultSize": "M",
+    "threePosition": [
+      1.55,
+      1.42,
+      -3.85
+    ],
+    "cameraOffset": [
+      -1.35,
+      0.08,
+      0.75
+    ],
+    "waypointIndex": 4
+  },
+  {
+    "id": "rdx-pro-training-hoodie",
+    "name": "RDX APEX TECH HOODIE",
+    "category": "APPAREL",
+    "price": "$54.99",
+    "numericPrice": 54.99,
+    "rating": 4.7,
+    "reviews": 64,
+    "specs": "4-Way Stretch Fleece | Moisture-Wicking | Athletic Tapered Cut",
+    "features": [
+      "4-Way Stretch Performance Blend",
+      "Breathable Underarm Gussets",
+      "Zippered Training Pockets"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultSize": "L",
+    "threePosition": [
+      -3.1,
+      1.32,
+      4.75
+    ],
+    "cameraOffset": [
+      1.65,
+      0.15,
+      1.15
+    ],
+    "waypointIndex": 1
+  },
+  {
+    "id": "rdx-heavy-punching-bag",
+    "name": "RDX KARA HEAVY BAG 5FT",
+    "category": "HEAVY BAGS",
+    "price": "$149.99",
+    "numericPrice": 149.99,
+    "rating": 4.9,
+    "reviews": 218,
+    "specs": "5ft Filled Maya Hide | 4-Chain Swivel Mount | Anti-Swing Loop",
+    "features": [
+      "Zero-Tear Maya Hide Leather",
+      "4-Strand Heavy Duty Steel Chain",
+      "Bottom Tethered D-Ring Anchor"
+    ],
+    "sizes": [
+      "4 ft (25 kg)",
+      "5 ft (35 kg)",
+      "6 ft (45 kg)"
+    ],
+    "defaultSize": "5 ft (35 kg)",
+    "threePosition": [
+      -2.35,
+      1.58,
+      -7.2
+    ],
+    "cameraOffset": [
+      1.55,
+      0.05,
+      1.45
+    ],
+    "waypointIndex": 5
+  }
+]
