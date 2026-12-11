@@ -16,7 +16,7 @@ export function CameraRig() {
   const setActiveHotspot = useStore((s) => s.setActiveHotspot);
   const setGuidedTour = useStore((s) => s.setGuidedTour);
 
-  // Smoothly glide along aisle waypoints
+  // Smoothly glide between Main Arena waypoints and through the doorway into the Glove Room
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
@@ -38,7 +38,7 @@ export function CameraRig() {
     );
   }, [currentWaypointIndex]);
 
-  // Focus camera gently toward selected product hotspot
+  // Focus camera smoothly toward selected product (in Main Arena or Signature Glove Room)
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls || !activeHotspotId) return;
@@ -60,7 +60,7 @@ export function CameraRig() {
     );
   }, [activeHotspotId, products]);
 
-  // Keyboard navigation (ArrowLeft/Right, A/D, 1-6, Escape)
+  // Keyboard navigation
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -79,7 +79,7 @@ export function CameraRig() {
         setWaypointIndex(
           (currentWaypointIndex - 1 + AISLE_WAYPOINTS.length) % AISLE_WAYPOINTS.length
         );
-      } else if (/^[1-6]$/.test(e.key)) {
+      } else if (/^[1-5]$/.test(e.key)) {
         const idx = Number(e.key) - 1;
         if (AISLE_WAYPOINTS[idx]) {
           setGuidedTour(false);
@@ -92,22 +92,25 @@ export function CameraRig() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [currentWaypointIndex, setActiveHotspot, setGuidedTour, setWaypointIndex]);
 
-  // Guided Tour mode: automatically walks through aisles & highlights featured gear
+  // Guided Tour: Main Arena -> Boxing Aisle -> Open Vault Door -> Glove Room -> Crimson & Noir Gloves
   useEffect(() => {
     if (!isGuidedTour) return;
 
-    const tourStops: Array<{ waypoint: number; hotspotId: string | null }> = [
+    const tourStops: Array<{ waypoint: number; hotspotId: string | null; openDoor?: boolean }> = [
       { waypoint: 0, hotspotId: null },
       { waypoint: 1, hotspotId: 'rdx-pro-fight-gloves' },
-      { waypoint: 2, hotspotId: 'rdx-stealth-headgear' },
-      { waypoint: 3, hotspotId: 'rdx-apex-training-gloves' },
-      { waypoint: 4, hotspotId: 'rdx-kara-shin-guards' },
-      { waypoint: 5, hotspotId: 'rdx-heavy-punching-bag' },
+      { waypoint: 3, hotspotId: null, openDoor: true },
+      { waypoint: 4, hotspotId: 'rdx-crimson-glove', openDoor: true },
+      { waypoint: 4, hotspotId: 'rdx-ivory-glove', openDoor: true },
+      { waypoint: 4, hotspotId: 'rdx-noir-glove', openDoor: true },
     ];
 
     let step = 0;
     const runStep = () => {
       const current = tourStops[step % tourStops.length];
+      if (current.openDoor) {
+        useStore.getState().setDoorOpen(true);
+      }
       setWaypointIndex(current.waypoint);
       if (current.hotspotId) {
         setTimeout(() => {
@@ -115,13 +118,13 @@ export function CameraRig() {
             setActiveHotspot(current.hotspotId);
             playHotspotChime(soundEnabled);
           }
-        }, 700);
+        }, 750);
       }
       step += 1;
     };
 
     runStep();
-    const timer = window.setInterval(runStep, 4200);
+    const timer = window.setInterval(runStep, 4500);
     return () => window.clearInterval(timer);
   }, [isGuidedTour, soundEnabled, setActiveHotspot, setWaypointIndex]);
 
@@ -129,8 +132,8 @@ export function CameraRig() {
     <CameraControls
       ref={controlsRef}
       makeDefault
-      smoothTime={0.65}
-      minDistance={0.6}
+      smoothTime={0.68}
+      minDistance={0.55}
       maxDistance={12}
       maxPolarAngle={Math.PI * 0.56}
       minPolarAngle={Math.PI * 0.24}

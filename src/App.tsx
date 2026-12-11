@@ -31,6 +31,8 @@ interface HotspotManifestItem {
   id: string;
   name: string;
   category?: string;
+  colorway?: string;
+  room?: 'arena' | 'vault';
   price: string;
   numericPrice?: number;
   rating?: number;
@@ -57,6 +59,8 @@ export default function App() {
           id: item.id,
           name: item.name,
           category: item.category || 'GEAR',
+          colorway: item.colorway,
+          room: item.room || (item.colorway ? 'vault' : 'arena'),
           price: item.price,
           numericPrice: item.numericPrice ?? (Number(item.price.replace(/[^0-9.]/g, '')) || 0),
           rating: item.rating ?? 4.8,

@@ -970,25 +970,43 @@ async function generateStoreGLB() {
   });
 
   // --- Vaulted Perforated Blue Barrel-Vault Tunnel Shell ---
+  // Vault arch covers the upper arc so the right-side doorway (Y=0..2.75) remains completely open!
   const vaultRadius = 5.45;
   const vault = new THREE.Mesh(
-    new THREE.CylinderGeometry(vaultRadius, vaultRadius, 22, 40, 1, true, -Math.PI * 0.5, Math.PI),
+    new THREE.CylinderGeometry(vaultRadius, vaultRadius, 22, 40, 1, true, -Math.PI * 0.44, Math.PI * 0.88),
     vaultMat
   );
   vault.name = 'Store_Vaulted_Ceiling';
   vault.rotation.x = Math.PI / 2;
   vault.rotation.z = Math.PI / 2;
-  vault.position.set(0, 0.1, -0.5);
+  vault.position.set(0, 0.35, -0.5);
   vault.receiveShadow = true;
   scene.add(vault);
 
-  [-5.45, 5.45].forEach((xWall, idx) => {
-    const lowerWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.4, 22), vaultMat);
-    lowerWall.name = idx === 0 ? 'Wall_Left' : 'Wall_Right';
-    lowerWall.position.set(xWall, 0.7, -0.5);
-    lowerWall.receiveShadow = true;
-    scene.add(lowerWall);
-  });
+  // Left wall full length
+  const leftLowerWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.8, 22), vaultMat);
+  leftLowerWall.name = 'Wall_Left';
+  leftLowerWall.position.set(-5.45, 1.4, -0.5);
+  leftLowerWall.receiveShadow = true;
+  scene.add(leftLowerWall);
+
+  // Right wall split around the Signature Glove Room Doorway (Z = -1.5 to +1.5 left open!)
+  const rightWallFront = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.0, 9.0), vaultMat);
+  rightWallFront.name = 'Wall_Right_Front';
+  rightWallFront.position.set(5.45, 1.5, 6.0);
+  rightWallFront.receiveShadow = true;
+  scene.add(rightWallFront);
+
+  const rightWallBack = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.0, 9.8), vaultMat);
+  rightWallBack.name = 'Wall_Right_Back';
+  rightWallBack.position.set(5.45, 1.5, -6.4);
+  rightWallBack.receiveShadow = true;
+  scene.add(rightWallBack);
+
+  const rightDoorHeader = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.2, 3.2), vaultMat);
+  rightDoorHeader.name = 'Wall_Right_DoorHeader';
+  rightDoorHeader.position.set(5.45, 3.4, 0.0);
+  scene.add(rightDoorHeader);
 
   const backWall = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), vaultMat);
   backWall.name = 'Wall_Back';
@@ -1004,7 +1022,7 @@ async function generateStoreGLB() {
   });
 
   // Architectural Stone Arch Ribs + Subtle Glowing LED Ring
-  [5.4, 1.8, -1.8, -5.6].forEach((zArch, idx) => {
+  [5.4, 2.2, -2.2, -5.8].forEach((zArch, idx) => {
     const archGroup = new THREE.Group();
     archGroup.name = `Vault_Arch_${idx}`;
     archGroup.position.set(0, 0.1, zArch);
@@ -1024,6 +1042,7 @@ async function generateStoreGLB() {
     archGroup.add(glowRing);
 
     [-1, 1].forEach((side) => {
+      // Skip right lower wing at Z=1.8/-1.8? Keep wings outside doorway; arch ribs sit at 5.4, 1.8, -1.8, -5.6
       const wing = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.2, 0.24), matteArchMat);
       wing.position.set(side * 4.85, 1.1, 0);
       wing.rotation.z = side * -0.14;
@@ -1291,15 +1310,15 @@ async function generateStoreGLB() {
   secGloves1.rotation.y = Math.PI / 2;
   scene.add(secGloves1);
 
-  addLuxuryGondola('Gondola_MMA', [1.95, 0, 0.85], Math.PI, rdxHeaderStealth, boxDarkTex);
+  addLuxuryGondola('Gondola_MMA', [1.95, 0, 1.95], Math.PI, rdxHeaderStealth, boxDarkTex);
   const heroHeadgear = buildSculptedHeadgear(leatherNormal);
   heroHeadgear.name = 'RDX_Stealth_Headgear_Mesh';
-  heroHeadgear.position.set(1.55, 1.54, 0.85);
+  heroHeadgear.position.set(1.55, 1.54, 1.95);
   heroHeadgear.rotation.y = -Math.PI / 2;
   scene.add(heroHeadgear);
 
   const secHeadgear = buildSculptedHeadgear(leatherNormal);
-  secHeadgear.position.set(1.55, 1.54, 1.3);
+  secHeadgear.position.set(1.55, 1.54, 2.4);
   secHeadgear.rotation.y = -Math.PI / 2;
   scene.add(secHeadgear);
 

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Glove Preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+      canvas { display: block; width: 100%; height: 100%; }
+      #labels { position: fixed; inset: 0; pointer-events: none; color: #fff; font: 14px sans-serif; }
+      .label { position: absolute; padding: 4px 8px; background: #000a; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="labels">
+      <div class="label" style="left: 10px; top: 10px">PERSPECTIVE</div>
+      <div class="label" style="left: 50%; top: 10px">FRONT +Z</div>
+      <div class="label" style="left: 10px; top: 50%">SIDE +X</div>
+      <div class="label" style="left: 50%; top: 50%">TOP +Y</div>
+    </div>
+    <script type="module" src="/src/glovePreview.ts"></script>
+  </body>
+</html>

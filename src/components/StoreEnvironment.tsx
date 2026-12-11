@@ -2,13 +2,14 @@ import { useEffect, useRef } from 'react';
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import { MeshReflectorMaterial, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-import { type ProductHotspot, useStore } from '../store/useStore';
+import { AISLE_WAYPOINTS, type ProductHotspot, useStore } from '../store/useStore';
 import { playHotspotChime } from '../utils/sound';
+import { GloveShowroom } from './GloveShowroom';
 import { HotspotOverlay } from './HotspotOverlay';
 
 const DEFAULT_GLB_URL = '/models/virtual_store_optimized.glb';
 
-// Maps 3D mesh/group names inside the GLB to their product hotspot IDs
+// Maps 3D mesh/group names inside the Main Arena GLB to product hotspot IDs
 const MESH_TO_HOTSPOT: Record<string, string> = {
   RDX_Pro_Fight_Gloves_Mesh: 'rdx-pro-fight-gloves',
   RDX_Stealth_Headgear_Mesh: 'rdx-stealth-headgear',
@@ -29,7 +30,7 @@ function findHotspotForObject(obj: THREE.Object3D | null): string | null {
   return null;
 }
 
-function LoadedGlbStore({ url }: { url: string }) {
+function MainArenaGlb({ url }: { url: string }) {
   const { scene } = useGLTF(url);
   const bagLeftRef = useRef<THREE.Object3D | null>(null);
   const bagRightRef = useRef<THREE.Object3D | null>(null);
@@ -75,28 +76,10 @@ function LoadedGlbStore({ url }: { url: string }) {
     if (discoveredKeys.length > 0) {
       const { products, setProducts } = useStore.getState();
       const updated: ProductHotspot[] = products.map((p) =>
-        discoveredPositions[p.id] ? { ...p, position: discoveredPositions[p.id] } : p
+        p.room !== 'vault' && discoveredPositions[p.id]
+          ? { ...p, position: discoveredPositions[p.id] }
+          : p
       );
-
-      discoveredKeys.forEach((id) => {
-        if (!updated.some((p) => p.id === id)) {
-          updated.push({
-            id,
-            name: id.replace(/-/g, ' ').toUpperCase(),
-            category: 'CUSTOM GLB',
-            price: '$69.99',
-            numericPrice: 69.99,
-            rating: 4.9,
-            reviews: 42,
-            specs: 'Auto-detected from GLB HOTSPOT anchor',
-            features: ['Detected via HOTSPOT_ node', 'PBR 3D Asset'],
-            sizes: ['Standard'],
-            defaultSize: 'Standard',
-            position: discoveredPositions[id],
-          });
-        }
-      });
-
       setProducts(updated);
     }
   }, [scene]);
@@ -144,35 +127,55 @@ useGLTF.preload(DEFAULT_GLB_URL);
 export function StoreEnvironment() {
   const products = useStore((s) => s.products);
   const customGlbUrl = useStore((s) => s.customGlbUrl);
-  const modelUrl = customGlbUrl || DEFAULT_GLB_URL;
+  const currentWaypointIndex = useStore((s) => s.currentWaypointIndex);
+  const activeHotspotId = useStore((s) => s.activeHotspotId);
+
+  const activeProduct = activeHotspotId ? products.find((p) => p.id === activeHotspotId) : null;
+  const activeRoom =
+    activeProduct?.room || AISLE_WAYPOINTS[currentWaypointIndex]?.room || 'arena';
+
+  const visibleHotspots = customGlbUrl
+    ? products
+    : products.filter((p) => (p.room || 'arena') === activeRoom);
+
+  if (customGlbUrl) {
+    return (
+      <group>
+        <MainArenaGlb url={customGlbUrl} />
+        {visibleHotspots.map((product) => (
+          <HotspotOverlay key={product.id} product={product} />
+        ))}
+      </group>
+    );
+  }
 
   return (
     <group>
-      <LoadedGlbStore url={modelUrl} />
+      {/* Unified Main Arena + Interactive Doorway & Signature Glove Room */}
+      <MainArenaGlb url={DEFAULT_GLB_URL} />
+      <GloveShowroom />
 
-      {/* Subtle dark slate floor reflection glaze so tile seams & texture stay crisp */}
-      {!customGlbUrl && (
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}>
-          <planeGeometry args={[12, 22]} />
-          <MeshReflectorMaterial
-            blur={[360, 110]}
-            resolution={512}
-            mixBlur={0.95}
-            mixStrength={14}
-            roughness={0.62}
-            depthScale={1.0}
-            minDepthThreshold={0.4}
-            maxDepthThreshold={1.4}
-            color="#262b34"
-            metalness={0.15}
-            mirror={0.22}
-            transparent
-            opacity={0.18}
-          />
-        </mesh>
-      )}
+      {/* Subtle Main Arena concrete floor sheen */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, -0.5]}>
+        <planeGeometry args={[10.8, 21]} />
+        <MeshReflectorMaterial
+          blur={[360, 110]}
+          resolution={256}
+          mixBlur={0.95}
+          mixStrength={12}
+          roughness={0.62}
+          depthScale={1.0}
+          minDepthThreshold={0.4}
+          maxDepthThreshold={1.4}
+          color="#262b34"
+          metalness={0.15}
+          mirror={0.18}
+          transparent
+          opacity={0.14}
+        />
+      </mesh>
 
-      {products.map((product) => (
+      {visibleHotspots.map((product) => (
         <HotspotOverlay key={product.id} product={product} />
       ))}
     </group>

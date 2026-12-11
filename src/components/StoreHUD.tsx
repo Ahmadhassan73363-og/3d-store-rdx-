@@ -1,9 +1,11 @@
 import { useRef } from 'react';
 import {
+  ArrowLeft,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Compass,
+  DoorOpen,
   Minus,
   Pause,
   Play,
@@ -26,6 +28,8 @@ export function StoreHUD() {
   const currentWaypointIndex = useStore((s) => s.currentWaypointIndex);
   const setWaypointIndex = useStore((s) => s.setWaypointIndex);
   const setActiveHotspot = useStore((s) => s.setActiveHotspot);
+  const enterGloveRoom = useStore((s) => s.enterGloveRoom);
+  const exitToMainArena = useStore((s) => s.exitToMainArena);
   const cart = useStore((s) => s.cart);
   const isCartOpen = useStore((s) => s.isCartOpen);
   const toggleCart = useStore((s) => s.toggleCart);
@@ -43,6 +47,8 @@ export function StoreHUD() {
   const setCheckoutSuccess = useStore((s) => s.setCheckoutSuccess);
 
   const currentWaypoint = AISLE_WAYPOINTS[currentWaypointIndex] || AISLE_WAYPOINTS[0];
+  const isInsideVault = currentWaypoint.room === 'vault';
+  const vaultGloves = products.filter((p) => p.room === 'vault');
   const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
   const totalPrice = cart.reduce((acc, item) => acc + item.numericPrice * item.quantity, 0);
 
@@ -89,23 +95,55 @@ export function StoreHUD() {
           </div>
         </div>
 
-        {/* Right Controls: Guided Tour, Sound, Custom GLB Upload */}
+        {/* Right Controls: Room Door Toggle, Quick Glove Jumps, Guided Tour, Sound, GLB */}
         <div className="pointer-events-auto flex items-center gap-2">
-          {/* Quick Product Jump Select */}
+          {/* Open / Exit Glove Room CTA */}
+          {isInsideVault ? (
+            <button
+              type="button"
+              onClick={() => {
+                setGuidedTour(false);
+                exitToMainArena();
+                playHotspotChime(soundEnabled);
+              }}
+              className="flex cursor-pointer items-center gap-1.5 rounded-2xl border border-amber-300/40 bg-neutral-950/80 px-3.5 py-2.5 text-xs font-bold tracking-wider uppercase text-amber-200 shadow-2xl backdrop-blur-xl transition hover:bg-neutral-900"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Main Arena</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setGuidedTour(false);
+                enterGloveRoom();
+                playHotspotChime(soundEnabled);
+              }}
+              className="flex cursor-pointer items-center gap-1.5 rounded-2xl border border-amber-400/50 bg-amber-500/20 px-3.5 py-2.5 text-xs font-bold tracking-wider uppercase text-amber-200 shadow-2xl backdrop-blur-xl transition hover:bg-amber-500/35"
+            >
+              <DoorOpen className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Open Glove Room</span>
+            </button>
+          )}
+
+          {/* Quick Signature Glove Jump Pills */}
           <div className="hidden lg:flex items-center gap-1 rounded-2xl border border-white/15 bg-neutral-950/70 p-1.5 backdrop-blur-xl shadow-2xl">
-            <Compass className="ml-2 mr-1 h-3.5 w-3.5 text-red-400" />
-            {products.slice(0, 4).map((p) => (
+            <Compass className="ml-2 mr-1 h-3.5 w-3.5 text-amber-400" />
+            {vaultGloves.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => {
                   setGuidedTour(false);
-                  setActiveHotspot(p.id);
-                  playHotspotChime(soundEnabled);
+                  enterGloveRoom();
+                  window.setTimeout(() => {
+                    setActiveHotspot(p.id);
+                    playHotspotChime(soundEnabled);
+                  }, 120);
                 }}
                 className="cursor-pointer rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-neutral-300 transition hover:bg-white/10 hover:text-white"
               >
-                {p.name.replace('RDX ', '')}
+                {p.colorway ?? p.name.replace('RDX ', '')}
               </button>
             ))}
           </div>

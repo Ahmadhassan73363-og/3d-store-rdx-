@@ -3,6 +3,7 @@
     "id": "rdx-pro-fight-gloves",
     "name": "RDX PRO FIGHT GLOVES",
     "category": "BOXING",
+    "room": "arena",
     "price": "$79.99",
     "numericPrice": 79.99,
     "rating": 4.9,
@@ -13,29 +14,17 @@
       "Multi-Layer Gel Impact Padding",
       "Quick-EZ Hook & Loop Wrist Lock"
     ],
-    "sizes": [
-      "10 oz",
-      "12 oz",
-      "14 oz",
-      "16 oz"
-    ],
+    "sizes": ["10 oz", "12 oz", "14 oz", "16 oz"],
     "defaultSize": "14 oz",
-    "threePosition": [
-      -1.55,
-      1.52,
-      3.25
-    ],
-    "cameraOffset": [
-      1.35,
-      0.05,
-      0.75
-    ],
+    "threePosition": [-1.55, 1.52, 3.25],
+    "cameraOffset": [1.35, 0.05, 0.75],
     "waypointIndex": 1
   },
   {
     "id": "rdx-stealth-headgear",
     "name": "RDX STEALTH HEADGEAR",
     "category": "MMA GEAR",
+    "room": "arena",
     "price": "$64.99",
     "numericPrice": 64.99,
     "rating": 4.8,
@@ -46,29 +35,17 @@
       "Gel Tech Shock Dispersion",
       "Quick-EZ Dual Buckle Fit"
     ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
+    "sizes": ["S", "M", "L", "XL"],
     "defaultSize": "L",
-    "threePosition": [
-      1.55,
-      1.54,
-      0.85
-    ],
-    "cameraOffset": [
-      -1.35,
-      0.05,
-      0.75
-    ],
-    "waypointIndex": 2
+    "threePosition": [1.55, 1.54, 1.95],
+    "cameraOffset": [-1.35, 0.05, 0.75],
+    "waypointIndex": 1
   },
   {
     "id": "rdx-apex-training-gloves",
     "name": "RDX APEX TRAINING GLOVES",
     "category": "TRAINING",
+    "room": "arena",
     "price": "$69.99",
     "numericPrice": 69.99,
     "rating": 4.9,
@@ -79,95 +56,17 @@
       "Ventilated CoolX Mesh Palm",
       "Dual-Cross Wrist Stabilization"
     ],
-    "sizes": [
-      "10 oz",
-      "12 oz",
-      "14 oz",
-      "16 oz"
-    ],
+    "sizes": ["10 oz", "12 oz", "14 oz", "16 oz"],
     "defaultSize": "12 oz",
-    "threePosition": [
-      -1.55,
-      1.5,
-      -1.85
-    ],
-    "cameraOffset": [
-      1.35,
-      0.05,
-      0.75
-    ],
-    "waypointIndex": 3
-  },
-  {
-    "id": "rdx-kara-shin-guards",
-    "name": "RDX KARA SHIN GUARDS",
-    "category": "PROTECTION",
-    "price": "$59.99",
-    "numericPrice": 59.99,
-    "rating": 4.8,
-    "reviews": 96,
-    "specs": "Maya Hide Leather | Supremo-Shock Foam | Dual Strap Security",
-    "features": [
-      "Contoured Anatomically Curved Shell",
-      "Supremo-Shock Foam Padding",
-      "QD-1 Sweat-Wicking Inner Lining"
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "defaultSize": "M",
-    "threePosition": [
-      1.55,
-      1.42,
-      -3.85
-    ],
-    "cameraOffset": [
-      -1.35,
-      0.08,
-      0.75
-    ],
-    "waypointIndex": 4
-  },
-  {
-    "id": "rdx-pro-training-hoodie",
-    "name": "RDX APEX TECH HOODIE",
-    "category": "APPAREL",
-    "price": "$54.99",
-    "numericPrice": 54.99,
-    "rating": 4.7,
-    "reviews": 64,
-    "specs": "4-Way Stretch Fleece | Moisture-Wicking | Athletic Tapered Cut",
-    "features": [
-      "4-Way Stretch Performance Blend",
-      "Breathable Underarm Gussets",
-      "Zippered Training Pockets"
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "defaultSize": "L",
-    "threePosition": [
-      -3.1,
-      1.32,
-      4.75
-    ],
-    "cameraOffset": [
-      1.65,
-      0.15,
-      1.15
-    ],
-    "waypointIndex": 1
+    "threePosition": [-1.55, 1.5, -1.85],
+    "cameraOffset": [1.35, 0.05, 0.75],
+    "waypointIndex": 2
   },
   {
     "id": "rdx-heavy-punching-bag",
     "name": "RDX KARA HEAVY BAG 5FT",
     "category": "HEAVY BAGS",
+    "room": "arena",
     "price": "$149.99",
     "numericPrice": 149.99,
     "rating": 4.9,
@@ -178,22 +77,120 @@
       "4-Strand Heavy Duty Steel Chain",
       "Bottom Tethered D-Ring Anchor"
     ],
-    "sizes": [
-      "4 ft (25 kg)",
-      "5 ft (35 kg)",
-      "6 ft (45 kg)"
-    ],
+    "sizes": ["4 ft (25 kg)", "5 ft (35 kg)", "6 ft (45 kg)"],
     "defaultSize": "5 ft (35 kg)",
-    "threePosition": [
-      -2.35,
-      1.58,
-      -7.2
+    "threePosition": [-2.35, 1.58, -7.2],
+    "cameraOffset": [1.55, 0.05, 1.45],
+    "waypointIndex": 2
+  },
+  {
+    "id": "rdx-crimson-glove",
+    "name": "RDX CRIMSON PRO GLOVES",
+    "colorway": "Crimson",
+    "category": "SIGNATURE GLOVE",
+    "room": "vault",
+    "price": "$89.99",
+    "numericPrice": 89.99,
+    "rating": 4.9,
+    "reviews": 124,
+    "specs": "Oxblood Cowhide | Multi-Layer Gel Foam | Gold-Woven Trim",
+    "features": [
+      "Full-grain oxblood leather shell",
+      "Multi-layer gel impact padding",
+      "Antique-gold woven RDX badge"
     ],
-    "cameraOffset": [
-      1.55,
-      0.05,
-      1.45
+    "sizes": ["10 oz", "12 oz", "14 oz", "16 oz"],
+    "defaultSize": "14 oz",
+    "threePosition": [12.95, 1.625, 1.34],
+    "cameraOffset": [-1.18, 0.04, -0.24],
+    "waypointIndex": 4
+  },
+  {
+    "id": "rdx-cobalt-glove",
+    "name": "RDX COBALT PRO GLOVES",
+    "colorway": "Cobalt",
+    "category": "SIGNATURE GLOVE",
+    "room": "vault",
+    "price": "$84.99",
+    "numericPrice": 84.99,
+    "rating": 4.8,
+    "reviews": 89,
+    "specs": "Navy Cowhide | Ice-Grey Knuckle Panel | Silver Thread",
+    "features": [
+      "Deep navy full-grain leather",
+      "Ice-grey contrast knuckle panel",
+      "Reinforced hook-and-loop wrist lock"
     ],
-    "waypointIndex": 5
+    "sizes": ["10 oz", "12 oz", "14 oz", "16 oz"],
+    "defaultSize": "14 oz",
+    "threePosition": [12.95, 1.625, 0.67],
+    "cameraOffset": [-1.18, 0.04, -0.24],
+    "waypointIndex": 4
+  },
+  {
+    "id": "rdx-ivory-glove",
+    "name": "RDX IVORY PRO GLOVES",
+    "colorway": "Ivory",
+    "category": "SIGNATURE GLOVE",
+    "room": "vault",
+    "price": "$89.99",
+    "numericPrice": 89.99,
+    "rating": 4.9,
+    "reviews": 152,
+    "specs": "Bone Cowhide | Black Contrast Panel | Red Stitch Detail",
+    "features": [
+      "Hand-finished bone leather shell",
+      "Black contrast knuckle panel",
+      "Red double-stitch detailing"
+    ],
+    "sizes": ["10 oz", "12 oz", "14 oz", "16 oz"],
+    "defaultSize": "12 oz",
+    "threePosition": [12.95, 1.625, 0],
+    "cameraOffset": [-1.18, 0.04, -0.24],
+    "waypointIndex": 4
+  },
+  {
+    "id": "rdx-olive-glove",
+    "name": "RDX OLIVE PRO GLOVES",
+    "colorway": "Olive",
+    "category": "SIGNATURE GLOVE",
+    "room": "vault",
+    "price": "$84.99",
+    "numericPrice": 84.99,
+    "rating": 4.8,
+    "reviews": 96,
+    "specs": "Field-Green Cowhide | Sand Suede Panel | Brass Thread",
+    "features": [
+      "Field-green full-grain leather",
+      "Sand suede contrast panel",
+      "Brass-tone woven detailing"
+    ],
+    "sizes": ["10 oz", "12 oz", "14 oz", "16 oz"],
+    "defaultSize": "14 oz",
+    "threePosition": [12.95, 1.625, -0.67],
+    "cameraOffset": [-1.18, 0.04, -0.24],
+    "waypointIndex": 4
+  },
+  {
+    "id": "rdx-noir-glove",
+    "name": "RDX NOIR PRO GLOVES",
+    "colorway": "Noir",
+    "category": "SIGNATURE GLOVE",
+    "room": "vault",
+    "price": "$94.99",
+    "numericPrice": 94.99,
+    "rating": 5.0,
+    "reviews": 218,
+    "specs": "Black Cowhide | Antique-Gold Panel | Limited Edition",
+    "features": [
+      "Black full-grain leather shell",
+      "Antique-gold metallic panel",
+      "Limited numbered edition"
+    ],
+    "sizes": ["10 oz", "12 oz", "14 oz", "16 oz"],
+    "defaultSize": "14 oz",
+    "threePosition": [12.95, 1.625, -1.34],
+    "cameraOffset": [-1.18, 0.04, -0.24],
+    "waypointIndex": 4
   }
 ]

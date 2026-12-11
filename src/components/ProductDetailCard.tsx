@@ -1,17 +1,33 @@
 import { useState } from 'react';
-import { Check, ShoppingBag, Star, X } from 'lucide-react';
+import { Check, Pause, Play, RotateCw, ShoppingBag, Star, X } from 'lucide-react';
 import { type ProductHotspot, useStore } from '../store/useStore';
 import { playCartAddChime } from '../utils/sound';
+
+const ANGLE_PRESETS = [
+  { label: 'Front', deg: 0 },
+  { label: 'Side', deg: 90 },
+  { label: 'Palm', deg: 180 },
+  { label: 'Side 2', deg: 270 },
+];
 
 function ProductCardContent({ product }: { product: ProductHotspot }) {
   const setActiveHotspot = useStore((s) => s.setActiveHotspot);
   const addToCart = useStore((s) => s.addToCart);
   const soundEnabled = useStore((s) => s.soundEnabled);
+  const gloveSpinAngle = useStore((s) => s.gloveSpinAngle);
+  const isAutoSpin = useStore((s) => s.isAutoSpin);
+  const setGloveSpinAngle = useStore((s) => s.setGloveSpinAngle);
+  const setAutoSpin = useStore((s) => s.setAutoSpin);
 
   const [selectedSize, setSelectedSize] = useState(
     product.defaultSize || product.sizes[0] || 'Standard'
   );
   const [justAdded, setJustAdded] = useState(false);
+
+  const isVaultGlove = product.room === 'vault';
+  const normalizedDeg = Math.round(
+    ((((gloveSpinAngle * 180) / Math.PI) % 360) + 360) % 360
+  );
 
   const handleAdd = () => {
     addToCart(product, selectedSize);
@@ -27,7 +43,7 @@ function ProductCardContent({ product }: { product: ProductHotspot }) {
         aria-label={product.name}
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
-        className="pointer-events-auto w-full max-w-[350px] rounded-2xl border border-white/25 bg-neutral-950/80 p-5 text-left text-white shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-2xl"
+        className="pointer-events-auto w-full max-w-[355px] rounded-2xl border border-white/25 bg-neutral-950/85 p-5 text-left text-white shadow-[0_24px_60px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
       >
         <div className="flex items-start justify-between gap-2">
           <div>
@@ -49,7 +65,7 @@ function ProductCardContent({ product }: { product: ProductHotspot }) {
         </div>
 
         {/* Price & Rating Row */}
-        <div className="mt-3 flex items-baseline justify-between">
+        <div className="mt-2.5 flex items-baseline justify-between">
           <div className="text-2xl font-black tracking-tight text-white">
             {product.price}
           </div>
@@ -64,6 +80,56 @@ function ProductCardContent({ product }: { product: ProductHotspot }) {
           </div>
         </div>
 
+        {/* 360° Interactive Turntable Inspector (for Signature Gloves) */}
+        {isVaultGlove && (
+          <div className="mt-3 rounded-xl border border-amber-300/25 bg-white/5 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-amber-300 uppercase">
+                <RotateCw className="h-3.5 w-3.5" />
+                <span>360° View · {normalizedDeg}°</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAutoSpin(!isAutoSpin)}
+                className={`flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold tracking-wider uppercase transition ${
+                  isAutoSpin
+                    ? 'bg-amber-400 text-neutral-950'
+                    : 'border border-white/15 bg-white/10 text-neutral-200 hover:bg-white/20'
+                }`}
+              >
+                {isAutoSpin ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                <span>{isAutoSpin ? 'Pause 360°' : 'Auto 360°'}</span>
+              </button>
+            </div>
+
+            <input
+              type="range"
+              min={0}
+              max={360}
+              value={normalizedDeg}
+              onChange={(e) => setGloveSpinAngle((Number(e.target.value) * Math.PI) / 180)}
+              aria-label="Rotate glove 360 degrees"
+              className="mt-2.5 h-1.5 w-full cursor-pointer accent-amber-400"
+            />
+
+            <div className="mt-2 grid grid-cols-4 gap-1">
+              {ANGLE_PRESETS.map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => setGloveSpinAngle((preset.deg * Math.PI) / 180)}
+                  className="cursor-pointer rounded-md border border-white/10 bg-white/5 py-1 text-[10px] font-semibold text-neutral-300 transition hover:bg-white/15 hover:text-white"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-1.5 text-[10px] text-neutral-400">
+              Tip: Drag directly on the 3D glove to rotate 360°.
+            </p>
+          </div>
+        )}
+
         {/* Bullet Specs */}
         <ul className="mt-3 space-y-1.5 border-t border-white/15 pt-3 text-xs text-neutral-200">
           {product.features.map((feat, idx) => (
@@ -76,7 +142,7 @@ function ProductCardContent({ product }: { product: ProductHotspot }) {
 
         {/* Size / Variant Selector */}
         {product.sizes.length > 0 && (
-          <div className="mt-4">
+          <div className="mt-3.5">
             <div className="mb-1.5 text-[10px] font-semibold tracking-wider text-neutral-400 uppercase">
               Select Variant
             </div>
