@@ -1,11 +1,14 @@
 import { type ComponentRef, useEffect, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { CameraControls } from '@react-three/drei';
+import * as THREE from 'three';
 import { AISLE_WAYPOINTS, useStore } from '../store/useStore';
 import { playHotspotChime } from '../utils/sound';
 
 export function CameraRig() {
   const controlsRef = useRef<ComponentRef<typeof CameraControls>>(null);
   const hasMounted = useRef(false);
+  const posVecRef = useRef(new THREE.Vector3());
 
   const currentWaypointIndex = useStore((s) => s.currentWaypointIndex);
   const activeHotspotId = useStore((s) => s.activeHotspotId);
@@ -15,6 +18,10 @@ export function CameraRig() {
   const setWaypointIndex = useStore((s) => s.setWaypointIndex);
   const setActiveHotspot = useStore((s) => s.setActiveHotspot);
   const setGuidedTour = useStore((s) => s.setGuidedTour);
+
+  const activeProduct = activeHotspotId ? products.find((p) => p.id === activeHotspotId) : null;
+  const activeRoom =
+    activeProduct?.room || AISLE_WAYPOINTS[currentWaypointIndex]?.room || 'arena';
 
   // Smoothly glide between Main Arena waypoints and through the doorway into the Glove Room
   useEffect(() => {
@@ -59,6 +66,51 @@ export function CameraRig() {
       true
     );
   }, [activeHotspotId, products]);
+
+  // Lock camera strictly inside the active room bounds (Main Arena or Signature Glove Room)
+  // so users never clip through walls/roof into outer space
+  useFrame(() => {
+    const controls = controlsRef.current;
+    if (!controls) return;
+
+    const pos = posVecRef.current;
+    controls.getPosition(pos);
+    const origX = pos.x;
+    const origY = pos.y;
+    const origZ = pos.z;
+
+    if (activeRoom === 'vault') {
+      // Allow doorway entry transition when x < 5.8, then lock inside Glove Room
+      if (pos.x >= 5.8) {
+        pos.x = THREE.MathUtils.clamp(pos.x, 5.85, 12.45);
+        pos.y = THREE.MathUtils.clamp(pos.y, 0.85, 3.25);
+        pos.z = THREE.MathUtils.clamp(pos.z, -3.6, 3.6);
+      } else {
+        pos.x = THREE.MathUtils.clamp(pos.x, -4.4, 12.45);
+        pos.y = THREE.MathUtils.clamp(pos.y, 0.85, 3.1);
+        pos.z = THREE.MathUtils.clamp(pos.z, -9.2, 9.2);
+      }
+    } else {
+      // Allow doorway exit transition when x > 4.7, then lock inside Main Hall
+      if (pos.x <= 4.7) {
+        pos.x = THREE.MathUtils.clamp(pos.x, -4.45, 4.45);
+        pos.y = THREE.MathUtils.clamp(pos.y, 0.85, 3.9);
+        pos.z = THREE.MathUtils.clamp(pos.z, -9.6, 9.4);
+      } else {
+        pos.x = THREE.MathUtils.clamp(pos.x, -4.45, 12.45);
+        pos.y = THREE.MathUtils.clamp(pos.y, 0.85, 3.1);
+        pos.z = THREE.MathUtils.clamp(pos.z, -3.6, 3.6);
+      }
+    }
+
+    if (
+      Math.abs(pos.x - origX) > 0.001 ||
+      Math.abs(pos.y - origY) > 0.001 ||
+      Math.abs(pos.z - origZ) > 0.001
+    ) {
+      controls.setPosition(pos.x, pos.y, pos.z, false);
+    }
+  });
 
   // Keyboard navigation
   useEffect(() => {
@@ -134,10 +186,10 @@ export function CameraRig() {
       makeDefault
       smoothTime={0.68}
       minDistance={0.55}
-      maxDistance={12}
-      maxPolarAngle={Math.PI * 0.56}
-      minPolarAngle={Math.PI * 0.24}
-      dollySpeed={0.35}
+      maxDistance={activeRoom === 'vault' ? 5.6 : 10.6}
+      minPolarAngle={Math.PI * 0.28}
+      maxPolarAngle={Math.PI * 0.58}
+      dollySpeed={0.25}
       truckSpeed={0}
     />
   );

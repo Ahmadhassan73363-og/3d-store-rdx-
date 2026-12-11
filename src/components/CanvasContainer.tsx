@@ -48,11 +48,11 @@ export function CanvasContainer() {
         shadow-camera-bottom={-11}
       />
 
-      {/* Main Arena Aisle Lighting */}
-      <pointLight position={[0, 4.1, 5.5]} intensity={2.6} distance={13} decay={2} color="#fff7ed" />
-      <pointLight position={[0, 4.1, 1.5]} intensity={2.6} distance={13} decay={2} color="#fff7ed" />
-      <pointLight position={[0, 4.1, -2.5]} intensity={2.6} distance={13} decay={2} color="#fff7ed" />
-      <pointLight position={[0, 4.1, -6.8]} intensity={3.2} distance={14} decay={2} color="#f8fafc" />
+      {/* Main Arena Semi-Circle Vault Studio Lighting */}
+      <pointLight position={[0, 5.4, 6.0]} intensity={4.2} distance={16} decay={1.8} color="#fff9f0" />
+      <pointLight position={[0, 5.4, 2.0]} intensity={4.2} distance={16} decay={1.8} color="#fff9f0" />
+      <pointLight position={[0, 5.4, -2.0]} intensity={4.2} distance={16} decay={1.8} color="#fff9f0" />
+      <pointLight position={[0, 5.4, -6.4]} intensity={4.8} distance={16} decay={1.8} color="#f8fafc" />
 
       {/* Soft Studio Reflections for Leather & Brushed Metal */}
       <Environment resolution={256}>

@@ -969,66 +969,122 @@ async function generateStoreGLB() {
     scene.add(strip);
   });
 
-  // --- Vaulted Perforated Blue Barrel-Vault Tunnel Shell ---
-  // Vault arch covers the upper arc so the right-side doorway (Y=0..2.75) remains completely open!
+  // --- Vaulted Perforated Blue Semi-Circle Barrel-Vault Roof ---
+  // CylinderGeometry axis is Y; rotating x = PI/2 aligns axis along Z and maps
+  // theta in [0.5*PI, 1.5*PI] directly to the overhead (+Y) semi-circle arc!
   const vaultRadius = 5.45;
   const vault = new THREE.Mesh(
-    new THREE.CylinderGeometry(vaultRadius, vaultRadius, 22, 40, 1, true, -Math.PI * 0.44, Math.PI * 0.88),
+    new THREE.CylinderGeometry(vaultRadius, vaultRadius, 22.4, 48, 1, true, Math.PI * 0.5, Math.PI),
     vaultMat
   );
   vault.name = 'Store_Vaulted_Ceiling';
   vault.rotation.x = Math.PI / 2;
-  vault.rotation.z = Math.PI / 2;
-  vault.position.set(0, 0.35, -0.5);
+  vault.position.set(0, 1.2, -0.4);
   vault.receiveShadow = true;
   scene.add(vault);
 
   // Left wall full length
-  const leftLowerWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.8, 22), vaultMat);
+  const leftLowerWall = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.8, 22.4), vaultMat);
   leftLowerWall.name = 'Wall_Left';
-  leftLowerWall.position.set(-5.45, 1.4, -0.5);
+  leftLowerWall.position.set(-5.45, 1.4, -0.4);
   leftLowerWall.receiveShadow = true;
   scene.add(leftLowerWall);
 
   // Right wall split around the Signature Glove Room Doorway (Z = -1.5 to +1.5 left open!)
-  const rightWallFront = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.0, 9.0), vaultMat);
+  const rightWallFront = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.0, 9.2), vaultMat);
   rightWallFront.name = 'Wall_Right_Front';
-  rightWallFront.position.set(5.45, 1.5, 6.0);
+  rightWallFront.position.set(5.45, 1.5, 6.1);
   rightWallFront.receiveShadow = true;
   scene.add(rightWallFront);
 
-  const rightWallBack = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.0, 9.8), vaultMat);
+  const rightWallBack = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.0, 9.8), vaultMat);
   rightWallBack.name = 'Wall_Right_Back';
   rightWallBack.position.set(5.45, 1.5, -6.4);
   rightWallBack.receiveShadow = true;
   scene.add(rightWallBack);
 
-  const rightDoorHeader = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.2, 3.2), vaultMat);
+  const rightDoorHeader = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.4, 3.2), vaultMat);
   rightDoorHeader.name = 'Wall_Right_DoorHeader';
-  rightDoorHeader.position.set(5.45, 3.4, 0.0);
+  rightDoorHeader.position.set(5.45, 3.5, 0.0);
   scene.add(rightDoorHeader);
 
-  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), vaultMat);
+  // Back & Front Entrance Full-Height Enclosure Walls (seal up into semi-circle apex Y=6.65)
+  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 7.0), vaultMat);
   backWall.name = 'Wall_Back';
-  backWall.position.set(0, 3.0, -11.2);
+  backWall.position.set(0, 3.5, -11.2);
   scene.add(backWall);
 
-  // Longitudinal Overhead Vault LED Light Strips
-  [-1.25, 1.25].forEach((xLed, idx) => {
-    const ledStrip = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.035, 18), ledWhiteMat);
+  const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 7.0), vaultMat);
+  frontWall.name = 'Wall_Front_Entrance';
+  frontWall.rotation.y = Math.PI;
+  frontWall.position.set(0, 3.5, 10.4);
+  scene.add(frontWall);
+
+  // Architectural Glass Entrance Doors behind the viewer on the Front Wall (so 360° look-back looks real!)
+  const entranceDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.9, 0.2), darkMetalMat);
+  entranceDoorFrame.position.set(0, 1.45, 10.28);
+  scene.add(entranceDoorFrame);
+  const entranceGlass = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.8, 2.65),
+    new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.15, metalness: 0.4 })
+  );
+  entranceGlass.rotation.y = Math.PI;
+  entranceGlass.position.set(0, 1.38, 10.17);
+  scene.add(entranceGlass);
+
+  // Studio Lighting Mounted Along the Semi-Circle Barrel-Vault Roof
+  // 1) Twin continuous curved-vault LED linear light bars
+  [-1.65, 1.65].forEach((xLed, idx) => {
+    const ledStrip = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.05, 19.6), ledWhiteMat);
     ledStrip.name = `Ceiling_LED_Strip_${idx}`;
-    ledStrip.position.set(xLed, 5.32, -0.5);
+    ledStrip.position.set(xLed, 6.28, -0.4);
     scene.add(ledStrip);
   });
+  // 2) Center studio softbox light panels + overhead studio track spot cans
+  [6.0, 2.2, -1.8, -5.8].forEach((zPanel, pIdx) => {
+    const softboxHousing = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.1, 1.8), darkMetalMat);
+    softboxHousing.name = `Studio_Softbox_${pIdx}`;
+    softboxHousing.position.set(0, 6.45, zPanel);
+    scene.add(softboxHousing);
 
-  // Architectural Stone Arch Ribs + Subtle Glowing LED Ring
+    const diffuser = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 1.64), ledWhiteMat);
+    diffuser.rotation.x = Math.PI / 2;
+    diffuser.position.set(0, 6.39, zPanel);
+    scene.add(diffuser);
+  });
+
+  [-2.6, 2.6].forEach((xTrack, tIdx) => {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 18.5), darkMetalMat);
+    rail.position.set(xTrack, 5.75, -0.4);
+    scene.add(rail);
+
+    [5.2, 2.6, 0.0, -2.6, -5.2, -7.8].forEach((zSpot, sIdx) => {
+      const can = new THREE.Group();
+      can.name = `Arena_Studio_Spot_${tIdx}_${sIdx}`;
+      can.position.set(xTrack, 5.62, zSpot);
+      can.rotation.set(0.18, 0, tIdx === 0 ? -0.35 : 0.35);
+
+      const yoke = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.03), darkMetalMat);
+      yoke.position.y = 0.1;
+      can.add(yoke);
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.22, 14), darkMetalMat);
+      can.add(barrel);
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.062, 14), ledWhiteMat);
+      lens.rotation.x = Math.PI / 2;
+      lens.position.y = -0.112;
+      can.add(lens);
+      scene.add(can);
+    });
+  });
+
+  // Sculptural Semi-Circle Architectural Arch Ribs + Glowing White LED Ring Tubes
   [5.4, 2.2, -2.2, -5.8].forEach((zArch, idx) => {
     const archGroup = new THREE.Group();
     archGroup.name = `Vault_Arch_${idx}`;
-    archGroup.position.set(0, 0.1, zArch);
+    archGroup.position.set(0, 1.2, zArch);
 
     const rib = new THREE.Mesh(
-      new THREE.TorusGeometry(4.95, 0.16, 12, 48, Math.PI),
+      new THREE.TorusGeometry(5.12, 0.16, 12, 48, Math.PI),
       matteArchMat
     );
     rib.castShadow = true;
@@ -1036,25 +1092,24 @@ async function generateStoreGLB() {
     archGroup.add(rib);
 
     const glowRing = new THREE.Mesh(
-      new THREE.TorusGeometry(4.78, 0.038, 8, 48, Math.PI),
+      new THREE.TorusGeometry(4.95, 0.04, 8, 48, Math.PI),
       ledWhiteMat
     );
     archGroup.add(glowRing);
 
     [-1, 1].forEach((side) => {
-      // Skip right lower wing at Z=1.8/-1.8? Keep wings outside doorway; arch ribs sit at 5.4, 1.8, -1.8, -5.6
-      const wing = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.2, 0.24), matteArchMat);
-      wing.position.set(side * 4.85, 1.1, 0);
-      wing.rotation.z = side * -0.14;
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 2.3, 0.24), matteArchMat);
+      wing.position.set(side * 5.02, -0.05, 0);
+      wing.rotation.z = side * -0.1;
       wing.receiveShadow = true;
       archGroup.add(wing);
 
       const accentEdge = new THREE.Mesh(
-        new THREE.BoxGeometry(0.07, 2.15, 0.26),
+        new THREE.BoxGeometry(0.07, 2.25, 0.26),
         idx % 2 === 0 ? voltAccentMat : crimsonAccentMat
       );
-      accentEdge.position.set(side * 4.63, 1.1, 0);
-      accentEdge.rotation.z = side * -0.14;
+      accentEdge.position.set(side * 4.8, -0.05, 0);
+      accentEdge.rotation.z = side * -0.1;
       archGroup.add(accentEdge);
     });
 

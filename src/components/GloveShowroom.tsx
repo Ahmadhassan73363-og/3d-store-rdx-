@@ -666,36 +666,36 @@ function RoomShell({ leatherMaps }: { leatherMaps: LeatherMaps }) {
         />
       </mesh>
 
-      {/* Back, Side & Ceiling Envelope */}
+      {/* Back, Side & Ceiling Envelope (DoubleSide so interior stays sealed from every angle) */}
       <mesh rotation={[0, -Math.PI / 2, 0]} position={[13.48, 2.0, 0]} receiveShadow>
         <planeGeometry args={[9.2, 4.2]} />
-        <meshStandardMaterial map={concrete} color="#3a3530" roughness={0.92} />
+        <meshStandardMaterial map={concrete} color="#3a3530" roughness={0.92} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[9.65, 2.0, -4.5]} receiveShadow>
         <planeGeometry args={[8.6, 4.2]} />
-        <meshStandardMaterial map={concrete} color="#403b35" roughness={0.92} />
+        <meshStandardMaterial map={concrete} color="#403b35" roughness={0.92} side={THREE.DoubleSide} />
       </mesh>
       <mesh rotation={[0, Math.PI, 0]} position={[9.65, 2.0, 4.5]} receiveShadow>
         <planeGeometry args={[8.6, 4.2]} />
-        <meshStandardMaterial map={concrete} color="#403b35" roughness={0.92} />
+        <meshStandardMaterial map={concrete} color="#403b35" roughness={0.92} side={THREE.DoubleSide} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[9.65, 3.95, 0]}>
         <planeGeometry args={[8.6, 9.2]} />
-        <meshStandardMaterial color="#141311" roughness={0.95} />
+        <meshStandardMaterial color="#181614" roughness={0.95} side={THREE.DoubleSide} />
       </mesh>
 
       {/* Door-side interior return walls flanking the doorway */}
       <mesh rotation={[0, Math.PI / 2, 0]} position={[5.55, 2.0, -2.98]}>
         <planeGeometry args={[3.04, 4.0]} />
-        <meshStandardMaterial map={concrete} color="#3b3631" roughness={0.92} />
+        <meshStandardMaterial map={concrete} color="#3b3631" roughness={0.92} side={THREE.DoubleSide} />
       </mesh>
       <mesh rotation={[0, Math.PI / 2, 0]} position={[5.55, 2.0, 2.98]}>
         <planeGeometry args={[3.04, 4.0]} />
-        <meshStandardMaterial map={concrete} color="#3b3631" roughness={0.92} />
+        <meshStandardMaterial map={concrete} color="#3b3631" roughness={0.92} side={THREE.DoubleSide} />
       </mesh>
       <mesh rotation={[0, Math.PI / 2, 0]} position={[5.55, 3.45, 0]}>
         <planeGeometry args={[3.0, 1.1]} />
-        <meshStandardMaterial map={concrete} color="#3b3631" roughness={0.92} />
+        <meshStandardMaterial map={concrete} color="#3b3631" roughness={0.92} side={THREE.DoubleSide} />
       </mesh>
 
       {/* Ceiling Track Rails */}
