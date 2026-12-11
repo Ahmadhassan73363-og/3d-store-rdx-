@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useProgress } from '@react-three/drei';
 import { CanvasContainer } from './components/CanvasContainer';
+import { ProductDetailCard } from './components/ProductDetailCard';
 import { StoreHUD } from './components/StoreHUD';
 import { type ProductHotspot, useStore } from './store/useStore';
 
@@ -78,6 +79,7 @@ export default function App() {
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-neutral-950">
       <CanvasContainer />
+      <ProductDetailCard />
       <StoreHUD />
       <ShowroomLoader />
     </main>

@@ -113,6 +113,7 @@ function LoadedGlbStore({ url }: { url: string }) {
   });
 
   const handlePointerClick = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > 6) return;
     const hotspotId = findHotspotForObject(e.object);
     if (hotspotId) {
       e.stopPropagation();
